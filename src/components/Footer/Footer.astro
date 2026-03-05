@@ -1,0 +1,83 @@
+---
+const contactLinks = [
+  {
+    name: "Email",
+    url: "mailto:olimpo3m@gmail.com",
+    icon: "gmail",
+    color: "EA4335",
+    label: "olimpo3m@gmail.com"
+  },
+  {
+    name: "LinkedIn",
+    url: "https://www.linkedin.com/in/olimpo-macea/",
+    icon: "linkedin",
+    color: "0A66C2",
+    label: "LinkedIn",
+    useSVG: true
+  },
+  {
+    name: "GitHub",
+    url: "https://github.com/olimaher",
+    icon: "github",
+    color: "FFFFFF",
+    label: "GitHub"
+  },
+  {
+    name: "WhatsApp",
+    url: "https://wa.me/3157735917",
+    icon: "whatsapp",
+    color: "25D366",
+    label: "WhatsApp"
+  }
+];
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="bg-slate-950 border-t border-slate-800 py-12 px-6">
+  <div class="max-w-4xl mx-auto">
+    
+    <div class="text-center mb-8">
+      <h3 class="text-2xl font-bold text-white mb-2">
+        Olimpo Macea
+      </h3>
+      <p class="text-slate-400">
+        Ingeniero en desarrollo de software
+      </p>
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-6 mb-8">
+      {contactLinks.map((link) => (
+        <a 
+          href={link.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center gap-3 px-4 py-2 bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-cyan-500 rounded-lg transition-all group"
+          aria-label={link.label}
+        >
+          {link.useSVG ? (
+            <svg class="w-5 h-5 group-hover:scale-110 transition-transform" fill="#0A66C2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+          ) : (
+            <img 
+              src={`https://cdn.simpleicons.org/${link.icon}/${link.color}`}
+              alt={`${link.name} icon`}
+              class="w-5 h-5 group-hover:scale-110 transition-transform"
+            />
+          )}
+          <span class="text-slate-300 group-hover:text-white transition-colors text-sm font-medium">
+            {link.label}
+          </span>
+        </a>
+      ))}
+    </div>
+
+    <div class="text-center pt-6 border-t border-slate-800">
+      <p class="text-slate-500 text-sm">
+        © {currentYear} Olimpo Macea · Hecho con <span class="text-orange-400">Astro</span>
+      </p>
+    </div>
+
+  </div>
+</footer>

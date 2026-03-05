@@ -1,0 +1,84 @@
+---
+type TechCategory = 'frontend' | 'backend' | 'databases' | 'tools';
+
+const techStack: Record<TechCategory, Array<{ name: string; slug: string; color: string }>> = {
+  frontend: [
+    { name: "JavaScript", slug: "javascript", color: "F7DF1E" },
+    { name: "React", slug: "react", color: "61DAFB" },
+    { name: "Astro", slug: "astro", color: "FF5D01" },
+    { name: "Tailwind CSS", slug: "tailwindcss", color: "06B6D4" },
+    { name: "Vue", slug: "vuedotjs", color: "4FC08D" }
+  ],
+  backend: [
+    { name: "Node.js", slug: "nodedotjs", color: "339933" },
+    { name: "Express", slug: "express", color: "FFFFFF" },
+    { name: "Java", slug: "openjdk", color: "007396" }
+  ],
+  databases: [
+    { name: "PostgreSQL", slug: "postgresql", color: "4169E1" },
+    { name: "MySQL", slug: "mysql", color: "4479A1" }
+  ],
+  tools: [
+    { name: "Git", slug: "git", color: "F05032" },
+    { name: "Docker", slug: "docker", color: "2496ED" },
+    { name: "VSCode", slug: "Devbox", color: "007ACC" }
+  ]
+};
+
+const categories: Array<{ key: TechCategory; title: string; icon: string }> = [
+  { key: "frontend", title: "Frontend", icon: "💻" },
+  { key: "backend", title: "Backend", icon: "⚙️" },
+  { key: "databases", title: "Bases de datos", icon: "🗄️" },
+  { key: "tools", title: "Herramientas", icon: "🛠️" }
+];
+---
+
+<section id="tecnologias" class="bg-slate-900 py-20 px-6">
+  <div class="max-w-6xl mx-auto">
+    
+    <div class="mb-16 text-center">
+      <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">
+        Tecnologías
+      </h2>
+      <div class="w-24 h-1 bg-gradient-to-r from-cyan-500 to-blue-500 mx-auto"></div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8">
+      {categories.map((category) => (
+        <div class="bg-slate-800/30 border border-slate-700/50 rounded-xl p-8 hover:border-cyan-500/50 hover:bg-slate-800/50 transition-all duration-300">
+          
+          <div class="flex items-center gap-3 mb-6">
+            <span class="text-4xl">{category.icon}</span>
+            <h3 class="text-2xl font-semibold text-white">
+              {category.title}
+            </h3>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            {techStack[category.key].map((tech) => (
+              <div class="flex items-center gap-3 p-3 bg-slate-900/50 rounded-lg border border-slate-700/30 hover:border-cyan-500/50 hover:bg-slate-800/50 hover:scale-105 transition-all group">
+                <img 
+                  src={`https://cdn.simpleicons.org/${tech.slug}/${tech.color}`}
+                  alt={`${tech.name} logo`}
+                  class="w-6 h-6 group-hover:scale-110 transition-transform"
+                />
+                <span class="text-slate-200 font-medium text-sm group-hover:text-white transition-colors">
+                  {tech.name}
+                </span>
+              </div>
+            ))}
+          </div>
+
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-12 text-center">
+      <p class="text-slate-400 text-lg">
+        Siempre explorando nuevas tecnologías y mejorando las existentes
+      </p>
+    </div>
+
+  </div>
+</section>
+
